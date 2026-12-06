@@ -1,7 +1,13 @@
 import axios from "axios";
 
+const baseURL = import.meta.env.VITE_API_BASE_URL;
+
+if (!baseURL) {
+    throw new Error("VITE_API_BASE_URL must be set in the frontend environment.");
+}
+
 const api = axios.create({
-    baseURL: "http://localhost:8000/api/cqs",
+    baseURL,
     headers: {
         "Content-Type": "application/json",
     },
